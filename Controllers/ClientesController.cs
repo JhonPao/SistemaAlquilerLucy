@@ -133,6 +133,7 @@ public class ClientesController : Controller
     {
         Normalizar(modelo);
         await ValidarDniUnicoAsync(modelo.Dni, null);
+        ValidarConsentimiento(modelo);
 
         if (!ModelState.IsValid)
         {
@@ -187,6 +188,7 @@ public class ClientesController : Controller
 
         Normalizar(modelo);
         await ValidarDniUnicoAsync(modelo.Dni, id);
+        ValidarConsentimiento(modelo);
 
         modelo.Activo = cliente.Activo;
         modelo.TieneContratosActivos = await _db.Alquileres
@@ -383,6 +385,16 @@ public class ClientesController : Controller
             ModelState.AddModelError(
                 nameof(ClienteFormViewModel.Dni),
                 $"Ya existe un cliente registrado con el DNI {dni}.");
+        }
+    }
+
+    private void ValidarConsentimiento(ClienteFormViewModel modelo)
+    {
+        if (!modelo.ConsentimientoDatos)
+        {
+            ModelState.AddModelError(
+                nameof(ClienteFormViewModel.ConsentimientoDatos),
+                "El cliente debe autorizar el tratamiento de sus datos personales (Ley N° 29733).");
         }
     }
 

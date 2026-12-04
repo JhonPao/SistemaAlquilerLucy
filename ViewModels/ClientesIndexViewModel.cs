@@ -89,8 +89,6 @@ public class ClienteFormViewModel
     [Display(Name = "Dirección")]
     public string? Direccion { get; set; }
 
-    [Range(typeof(bool), "true", "true",
-        ErrorMessage = "El cliente debe autorizar el tratamiento de sus datos personales (Ley N° 29733).")]
     [Display(Name = "Consentimiento de datos (Ley N° 29733)")]
     public bool ConsentimientoDatos { get; set; }
 
